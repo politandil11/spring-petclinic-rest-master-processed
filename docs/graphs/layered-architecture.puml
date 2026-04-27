@@ -1,0 +1,43 @@
+@startuml
+!pragma layout smetana
+
+left to right direction
+skinparam linetype ortho
+
+package "Presentation" {
+  class OwnerRestController <<RestController>>
+  class PetRestController <<RestController>>
+  class ExceptionControllerAdvice <<ControllerAdvice>>
+}
+
+package "Service" {
+  interface ClinicService
+  class ClinicServiceImpl
+  class UserServiceImpl
+}
+
+package "Domain" {
+  class Owner
+  class Pet
+  class OwnerDto
+  interface OwnerMapper
+  interface PetMapper
+}
+
+package "Persistence" {
+  interface OwnerRepository
+  class JdbcOwnerRepositoryImpl
+  class JdbcPetRepositoryImpl
+}
+
+package "Integration" {
+  ' (no external integration components evidenced)
+}
+
+package "Security/Config" {
+  class SwaggerConfig
+  class BasicAuthenticationConfig
+  class DisableSecurityConfig
+}
+
+@enduml

@@ -1,0 +1,111 @@
+@startuml
+!pragma layout smetana
+
+top to bottom direction
+
+actor "Authenticated user" as AU
+
+rectangle "Owners Management" {
+  usecase "List Owners" as UC_ListOwners
+  usecase "Get Owner" as UC_GetOwner
+  usecase "Create Owner" as UC_CreateOwner
+  usecase "Update Owner" as UC_UpdateOwner
+  usecase "Delete Owner" as UC_DeleteOwner
+  usecase "Create Pet for Owner" as UC_CreatePetForOwner
+  usecase "Update Owner Pet" as UC_UpdateOwnerPet
+  usecase "Create Visit for Owner Pet" as UC_CreateVisitForOwnerPet
+  usecase "Get Owner Pet" as UC_GetOwnerPet
+}
+
+rectangle "Pets" {
+  usecase "List Pets" as UC_ListPets
+  usecase "Get Pet" as UC_GetPet
+  usecase "Update Pet" as UC_UpdatePet
+  usecase "Delete Pet" as UC_DeletePet
+}
+
+rectangle "Pet Types" {
+  usecase "List Pet Types" as UC_ListPetTypes
+  usecase "Get Pet Type" as UC_GetPetType
+  usecase "Create Pet Type" as UC_CreatePetType
+  usecase "Update Pet Type" as UC_UpdatePetType
+  usecase "Delete Pet Type" as UC_DeletePetType
+}
+
+rectangle "Specialties" {
+  usecase "List Specialties" as UC_ListSpecialties
+  usecase "Get Specialty" as UC_GetSpecialty
+  usecase "Create Specialty" as UC_CreateSpecialty
+  usecase "Update Specialty" as UC_UpdateSpecialty
+  usecase "Delete Specialty" as UC_DeleteSpecialty
+}
+
+rectangle "Vets" {
+  usecase "List Vets" as UC_ListVets
+  usecase "Get Vet" as UC_GetVet
+  usecase "Create Vet" as UC_CreateVet
+  usecase "Update Vet" as UC_UpdateVet
+  usecase "Delete Vet" as UC_DeleteVet
+}
+
+rectangle "Visits" {
+  usecase "List Visits" as UC_ListVisits
+  usecase "Get Visit" as UC_GetVisit
+  usecase "Create Visit" as UC_CreateVisit
+  usecase "Update Visit" as UC_UpdateVisit
+  usecase "Delete Visit" as UC_DeleteVisit
+}
+
+rectangle "Users" {
+  usecase "Create User" as UC_CreateUser
+}
+
+rectangle "Root" {
+  usecase "Redirect to API docs" as UC_RedirectDocs
+}
+
+' Actor connections
+AU -- UC_ListOwners
+AU -- UC_GetOwner
+AU -- UC_CreateOwner
+AU -- UC_UpdateOwner
+AU -- UC_DeleteOwner
+AU -- UC_CreatePetForOwner
+AU -- UC_UpdateOwnerPet
+AU -- UC_CreateVisitForOwnerPet
+AU -- UC_GetOwnerPet
+
+AU -- UC_ListPets
+AU -- UC_GetPet
+AU -- UC_UpdatePet
+AU -- UC_DeletePet
+
+AU -- UC_ListPetTypes
+AU -- UC_GetPetType
+AU -- UC_CreatePetType
+AU -- UC_UpdatePetType
+AU -- UC_DeletePetType
+
+AU -- UC_ListSpecialties
+AU -- UC_GetSpecialty
+AU -- UC_CreateSpecialty
+AU -- UC_UpdateSpecialty
+AU -- UC_DeleteSpecialty
+
+AU -- UC_ListVets
+AU -- UC_GetVet
+AU -- UC_CreateVet
+AU -- UC_UpdateVet
+AU -- UC_DeleteVet
+
+AU -- UC_ListVisits
+AU -- UC_GetVisit
+AU -- UC_CreateVisit
+AU -- UC_UpdateVisit
+AU -- UC_DeleteVisit
+
+AU -- UC_CreateUser
+
+AU -- UC_RedirectDocs
+
+@enduml

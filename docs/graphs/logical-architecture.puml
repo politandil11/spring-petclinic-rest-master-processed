@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+
+left to right direction
+skinparam linetype ortho
+
+package "Controllers" {
+  class OwnerRestController
+  class PetRestController
+  class ExceptionControllerAdvice
+}
+
+package "Service Implementations" {
+  class ClinicServiceImpl
+  class UserServiceImpl
+}
+
+package "Service Interfaces" {
+  interface ClinicService
+  interface UserService
+}
+
+package "Repositories" {
+  class JdbcOwnerRepositoryImpl
+}
+
+package "Domain Entities" {
+  class Owner
+  class Pet
+}
+
+package "DTOs" {
+  class OwnerDto
+  class OwnerFieldsDto
+  class PetDto
+  class PetFieldsDto
+}
+
+package "Mappers" {
+  interface OwnerMapper
+  interface PetMapper
+}
+
+' Controller -> Service Interface (uses)
+OwnerRestController --> ClinicService : uses
+PetRestController --> ClinicService : uses
+
+' Service implementations implement interfaces
+ClinicServiceImpl ..|> ClinicService : implements
+UserServiceImpl ..|> UserService : implements
+
+' Repository manages entity
+JdbcOwnerRepositoryImpl --> Owner : manages
+
+' Mappers map between DTOs and Entities
+OwnerMapper --> Owner : maps
+OwnerMapper --> OwnerDto : maps
+PetMapper --> Pet : maps
+PetMapper --> PetDto : maps
+
+@enduml
